@@ -25,7 +25,7 @@ only. It is deleted after the retake date, and it never leaves the browser.
 | Exam | Objectives | Status |
 |---|---|---|
 | CompTIA A+ Core 1 (220-1201) | 5 domains, 27 objectives | Live |
-| CompTIA Security+ (V8) | 5 domains, 26 objectives | Live. **Objective numbers unconfirmed** |
+| CompTIA Security+ (SY0-701) | 5 domains, 28 objectives | Live. Back to the V7 list on 12 December 2026. **Objective numbers unconfirmed** (they follow the doc's order, which is SY0-701's) |
 | CompTIA CySA+ (CS0-004) | 4 domains, 15 objectives | Live. 13 of 15 checked against a real score report; **1.5 and 1.6 unconfirmed** |
 | CompTIA A+ Core 2 (220-1202) | 4 domains, 11 objectives | Live. **Objective numbers unconfirmed** |
 | CompTIA Network+ (N10-009) | 5 domains, 34 objectives | Live. **Objective numbers unconfirmed** |

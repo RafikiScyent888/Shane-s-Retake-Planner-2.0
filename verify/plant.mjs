@@ -14,14 +14,18 @@ const base = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
 const between = (a, b) => { const i = base.indexOf(a), j = base.indexOf(b); return i >= 0 && j > i ? base.slice(i, j) : ''; };
 
 const PLANTS = {
-  'title off by one word': ['title:"Analyze indicators of malicious activity"', 'title:"Analyze indicators of malicious activities"'],
+  'title off by one word': ['title:"Resilience and recovery"', 'title:"Resilience and recoveries"'],   // re-aimed at Security+ V7, 12 Dec 2026
   'domain weight wrong': ['{id:"1.0", name:"Security Operations", weight:34}', '{id:"1.0", name:"Security Operations", weight:33}'],
   'checklist word not in the doc': ['checklist:["SIEM","EDR",', 'checklist:["SIEM","EDR","SPF, DKIM and DMARC",'],
-  'objective renumbered': ['{id:"4.1", domain:"4.0", title:"Apply common', '{id:"4.9", domain:"4.0", title:"Apply common'],
+  'objective renumbered': ['{id:"4.1", domain:"4.0", title:"Computing resources"', '{id:"4.9", domain:"4.0", title:"Computing resources"'],   // re-aimed at Security+ V7
   'objective dropped': [between('      {id:"3.3", domain:"3.0", title:"Implement incident response techniques"', '      {id:"4.1", domain:"4.0", title:"Explain the importance of vulnerability management'), ''],
-  'unconfirmed caution switched off': ['name: "CompTIA Security+ (V8)",\n    numbersUnconfirmed: true,', 'name: "CompTIA Security+ (V8)",\n    numbersUnconfirmed: false,'],
+  'unconfirmed caution switched off': ['name: "CompTIA Security+ (SY0-701)",\n    numbersUnconfirmed: true,', 'name: "CompTIA Security+ (SY0-701)",\n    numbersUnconfirmed: false,'],
   'CySA+ back on the CS0-003 key': ['"cysa-v4"', '"cysa"', true],
-  'Security+ left disabled': ['<option value="secplus-v8">', '<option value="secplus-v8" disabled>'],
+  'Security+ left disabled': ['<option value="secplus-v7">', '<option value="secplus-v7" disabled>'],
+  'Security+ V7 title off by one word': ['title:"Malicious activity"', 'title:"Malicious activities"'],
+  'Security+ V7 checklist word not in the doc': ['checklist:["Segmentation","Access control",', 'checklist:["Segmentation","Microsegmentation","Access control",'],
+  'Security+ named V8 again': ['>CompTIA Security+ (SY0-701)</option>', '>CompTIA Security+ (V8)</option>'],
+  'Security+ pass mark wrong': ['  "secplus-v7": 750,', '  "secplus-v7": 700,'],
   'script error in the plan': ["function buildStudyAction(o){\n", "function buildStudyAction(o){\n  if(o.title.includes('AI')) throw new Error('planted');\n"],
   'checklist cut short on the day card': ['const checklistHtml = (o.checklist||[]).map(', 'const checklistHtml = (o.checklist||[]).slice(0,3).map(', true],
   'CySA+ title back in the doc wording': ['title:"Summarize the incident response process"', 'title:"Outline the incident response process"'],
@@ -44,7 +48,9 @@ const PLANTS = {
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'planner-plant-'));
 const file = path.join(dir, 'index.html');
 let missed = 0;
+const ONLY = (process.argv.find(x => x.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
 for (const [name, [from, to, all]] of Object.entries(PLANTS)) {
+  if (ONLY.length && !ONLY.includes(name)) continue;
   if (!from || !base.includes(from)) { console.log(`STALE  ${name}: its target text is no longer in index.html`); missed++; continue; }
   fs.writeFileSync(file, all ? base.split(from).join(to) : base.replace(from, to));
   let out = '', code = 0;

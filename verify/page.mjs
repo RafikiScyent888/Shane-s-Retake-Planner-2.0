@@ -1,4 +1,4 @@
-// Drives the planner in Chromium and checks the CySA+ V4, Security+ V8,
+// Drives the planner in Chromium and checks the CySA+ V4, Security+ SY0-701 (the doc's "V7"),
 // A+ Core 2 V15 and Network+ V9 banks against the owner's objectives doc. objectives-2026-09-29.md is the
 // Security+ and CySA+ sections of "All updated Objectives" (Google Doc
 // 1C9MhVjNyXHJ_i3mPthaBNRmB3A0_sG8UJmzv_H3Lddo), copied verbatim on
@@ -25,14 +25,17 @@ const ok = (c, m) => { if (!c) fails.push(m); };
 // ---- the doc, parsed ----
 // objectives-core2-netplus-2026-09-30.md is the A+ Core 2 and Network+
 // sections of the same doc, copied verbatim on 30 September 2026.
-const doc = ['objectives-2026-09-29.md', 'objectives-core2-netplus-2026-09-30.md']
+// objectives-secplus-v7-2026-12-12.md is the doc's Security+ (V7) section, copied verbatim on 12 December 2026,
+// when the owner rolled Security+ back from V8 to V7; the V8 section in objectives-2026-09-29.md is skipped.
+const doc = ['objectives-2026-09-29.md', 'objectives-core2-netplus-2026-09-30.md', 'objectives-secplus-v7-2026-12-12.md']
   .map(f => fs.readFileSync(path.join(HERE, f), 'utf8')).join('\n').replace(/\\&/g, '&');
-const DOC_EXAMS = { 'Security+': 'secplus-v8', 'CySA+': 'cysa-v4', 'A+ Core 2': 'aplus-1202', 'Network+': 'netplus-v9' };
+const DOC_EXAMS = { 'Security+ (V7)': 'secplus-v7', 'Security+ (V8)': null, 'CySA+': 'cysa-v4', 'A+ Core 2': 'aplus-1202', 'Network+': 'netplus-v9' };
 const DOC = {};
 let exam = null, dom = null;
 for (const line of doc.split('\n')) {
   let m;
-  if ((m = line.match(/^## \*\*(Security\+|CySA\+|A\+ Core 2|Network\+)/))) { exam = DOC_EXAMS[m[1]]; DOC[exam] = []; }
+  if ((m = line.match(/^## \*\*(Security\+ \(V7\)|Security\+ \(V8\)|CySA\+|A\+ Core 2|Network\+)/))) { exam = DOC_EXAMS[m[1]]; if (exam) DOC[exam] = []; }
+  else if (!exam) continue;
   else if ((m = line.match(/^### \*\*(.+) \((\d+)%\)\*\*/))) { dom = { name: m[1], weight: +m[2], objs: [] }; DOC[exam].push(dom); }
   else if ((m = line.match(/^\s+- \*\*(.+?):\*\* (.+?)\s*$/))) dom.objs.push({ title: m[1], desc: m[2] });
 }
@@ -100,8 +103,8 @@ const footer = async where => {
 await footer('step 1');
 
 // ---- bank vs doc ----
-const NEW_BANKS = ['cysa-v4', 'secplus-v8', 'aplus-1202', 'netplus-v9'];
-const PASS = { 'cysa-v4': 750, 'secplus-v8': 750, 'aplus-1202': 700, 'netplus-v9': 725 };
+const NEW_BANKS = ['cysa-v4', 'secplus-v7', 'aplus-1202', 'netplus-v9'];
+const PASS = { 'cysa-v4': 750, 'secplus-v7': 750, 'aplus-1202': 700, 'netplus-v9': 725 };
 for (const id of NEW_BANKS) {
   const bank = E[id], want = DOC[id];
   ok(want && want.length, `${id}: no section for it in the saved doc`);
@@ -156,7 +159,10 @@ for (const id of ['aplus-1201', ...NEW_BANKS]) {
   ok(o && !o.d, `dropdown: ${id} missing or disabled`);
   if (o) ok(o.t === E[id].name, `dropdown: "${o.t}" doesn't match bank name "${E[id].name}"`);
 }
-ok(!opts.some(o => /CS0-003|SY0-701/.test(o.t)), 'dropdown still names an old exam code');
+// SY0-701 was the old code while V8 was current; on 12 December 2026 the owner rolled Security+ back to V7 and
+// chose to call it "Security+ (SY0-701)", so the old ones now are CS0-003 and V8.
+ok(!opts.some(o => /CS0-003|\(V8\)/.test(o.t)), 'dropdown still names an old exam code');
+ok(opts.some(o => o.v === 'secplus-v7' && /Security\+ \(SY0-701\)/.test(o.t)), 'dropdown: Security+ does not say "Security+ (SY0-701)", the name the owner chose on 12 December 2026');
 
 // ---- drive each exam end to end ----
 async function start(id) {

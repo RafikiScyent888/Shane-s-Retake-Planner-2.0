@@ -476,7 +476,7 @@
         <option value="aplus-1201" selected>CompTIA A+ Core 1 (220-1201)</option>
         <option value="aplus-1202">CompTIA A+ Core 2 (220-1202)</option>
         <option value="netplus-v9">CompTIA Network+ (N10-009)</option>
-        <option value="secplus-v8">CompTIA Security+ (V8)</option>
+        <option value="secplus-v7">CompTIA Security+ (SY0-701)</option>
         <option value="cysa-v4">CompTIA CySA+ (CS0-004)</option>
       </select>
 
@@ -886,112 +886,126 @@ const EXAM_DATA = {
   },
 
   /* ============================================================
-     CONTENT BANK — CompTIA Security+ V8
-     New, 29 September 2026. Domains, weights, objective titles and
-     every checklist item are taken from the owner's "All updated
-     Objectives" document, in its wording. The document names the
-     exam "Security+ (V8)" and gives no exam code, so none is shown.
+     CONTENT BANK — CompTIA Security+ (SY0-701), the owner's "V7"
+     12 December 2026: the owner rolled every Security+ training aid
+     back from V8 to V7 ("I need to roll back the all of the security
+     objectives to this ... I need this updated across all of the
+     security training aids") and chose to replace the V8 bank. Keyed
+     "secplus-v7", not "secplus-v8", so a V8 plan a student saved is
+     never reopened against these numbers.
+     Domains, weights, objective titles and every checklist item are
+     taken from the "Security+ (V7)" section of the owner's "All
+     updated Objectives" document, in its wording; it matches the
+     list the owner sent that day.
      NUMBERS UNCONFIRMED: the document gives the objectives no
-     numbers. 1.1, 1.2... are assigned here in the document's order
-     and have NOT been checked against CompTIA's official objectives
-     PDF or a real score report. When confirmed, fix any that differ
-     and set numbersUnconfirmed to false.
+     numbers. 1.1, 1.2... are assigned here in the document's order,
+     which is also the order of CompTIA's SY0-701 objectives 1.1 to
+     5.6; the titles are the document's short names, not CompTIA's
+     full objective wording, so a score report's titles will read
+     differently. When a score report confirms them, fix any that
+     differ and set numbersUnconfirmed to false.
      "roi", "confuse", "kind" and "tip" are instructor judgment
      calls — review and edit these before relying on them.
      ============================================================ */
-  "secplus-v8": {
-    name: "CompTIA Security+ (V8)",
+  "secplus-v7": {
+    name: "CompTIA Security+ (SY0-701)",
     numbersUnconfirmed: true,
     domains: [
-      {id:"1.0", name:"General Security Concepts", weight:16},
-      {id:"2.0", name:"Threats, Vulnerabilities, and Attacks", weight:24},
-      {id:"3.0", name:"Security Architecture", weight:19},
-      {id:"4.0", name:"Security Operations", weight:27},
-      {id:"5.0", name:"Security Program Management and Oversight", weight:14}
+      {id:"1.0", name:"General security concepts", weight:12},
+      {id:"2.0", name:"Threats, vulnerabilities, and mitigations", weight:22},
+      {id:"3.0", name:"Security architecture", weight:18},
+      {id:"4.0", name:"Security operations", weight:28},
+      {id:"5.0", name:"Security program management and oversight", weight:20}
     ],
     objectives: [
-      {id:"1.1", domain:"1.0", title:"Compare and contrast various types of security controls", roi:false, confuse:true, kind:"recall",
-        tip:"\"Compare and contrast\" means pairs. Take one control, say what type it is and what it does, then name the neighbouring control people mistake it for.",
-        checklist:["Layered security controls","How controls work together to protect systems","How controls work together to protect data"]},
-      {id:"1.2", domain:"1.0", title:"Demonstrate the impact of change management processes on security", roi:false, confuse:false, kind:"scenario",
-        tip:"Think in consequences. For each step, say what goes wrong for security when it is skipped.",
-        checklist:["Planning","Testing","Approvals","Documentation"]},
-      {id:"1.3", domain:"1.0", title:"Explain the importance of using appropriate cryptographic solutions", roi:true, confuse:true, kind:"recall",
+      {id:"1.1", domain:"1.0", title:"Security controls", roi:false, confuse:true, kind:"recall",
+        tip:"Every control has a category (technical, managerial, operational or physical) and a type (preventive, deterrent, detective, corrective, compensating or directive). Practise naming both for one example, such as a badge reader: physical and preventive.",
+        checklist:["Technical controls","Managerial controls","Operational controls","Physical controls","Preventive controls","Deterrent controls","Detective controls","Corrective controls","Compensating controls","Directive controls"]},
+      {id:"1.2", domain:"1.0", title:"Fundamental concepts", roi:true, confuse:true, kind:"recall",
+        tip:"Know what each idea protects or proves. CIA is what you protect; non-repudiation proves who did it; AAA is who you are, what you may do, and the record of it; zero trust trusts nothing because of where it sits; honeypots and honeytokens are there to catch an attacker.",
+        checklist:["Confidentiality, integrity, and availability (CIA)","Non-repudiation","Authentication, authorization, and accounting (AAA)","Zero trust","Deception and disruption technology"]},
+      {id:"1.3", domain:"1.0", title:"Change management", roi:false, confuse:false, kind:"scenario",
+        tip:"Think in consequences. For each part, say what goes wrong for security when it is skipped: an unapproved change, a missing backout plan, a diagram nobody updated.",
+        checklist:["Business processes","Technical implications","Documentation","Version control"]},
+      {id:"1.4", domain:"1.0", title:"Cryptographic solutions", roi:true, confuse:true, kind:"recall",
         tip:"Hashing, encryption and digital signatures are the set people mix up. For each, say what it protects or proves — confidentiality, integrity, or who sent it — before learning any algorithm names.",
-        checklist:["Encryption","Certificates","Hashing","Digital signatures","Key management practices"]},
+        checklist:["Public key infrastructure (PKI)","Encryption","Obfuscation","Hashing","Digital signatures","Blockchain"]},
 
-      {id:"2.1", domain:"2.0", title:"Compare and contrast common threat actors and motivations", roi:false, confuse:true, kind:"recall",
+      {id:"2.1", domain:"2.0", title:"Threat actors and motivations", roi:false, confuse:true, kind:"recall",
         tip:"Anchor each actor to a motive rather than to how skilled they are. The motive is often the clue a scenario gives you.",
-        checklist:["Who conducts attacks","Why organizations are targeted"]},
-      {id:"2.2", domain:"2.0", title:"Explain common threat vectors and attack surfaces", roi:true, confuse:false, kind:"recall",
-        tip:"A vector is the way in; the attack surface is everything that could be a way in. For each target below, name one way in.",
-        checklist:["Attacks that target users","Attacks that target systems","Attacks that target applications","Attacks that target networks","Attacks that target cloud resources","Attacks that target supply chains"]},
-      {id:"2.3", domain:"2.0", title:"Analyze indicators of malicious activity", roi:true, confuse:true, kind:"scenario",
+        checklist:["Nation-states","Unskilled attackers","Hacktivists","Insider threats","Organized crime","Shadow IT","Motivations: data exfiltration, espionage, financial gain"]},
+      {id:"2.2", domain:"2.0", title:"Threat vectors and attack surfaces", roi:true, confuse:false, kind:"recall",
+        tip:"A vector is the way in; the attack surface is everything that could be a way in. For each vector below, name one real example of an attack arriving that way.",
+        checklist:["Message-based vectors","Unsecure networks","Social engineering","File-based vectors","Voice call vectors","Supply chain vectors","Vulnerable software vectors"]},
+      {id:"2.3", domain:"2.0", title:"Vulnerabilities", roi:true, confuse:false, kind:"scenario",
+        tip:"Pair each kind of vulnerability with one example and the fix that removes the cause: a buffer overflow and input checking, a VM escape and hypervisor patching, side loading and app store controls.",
+        checklist:["Application vulnerabilities","Hardware vulnerabilities","Mobile device vulnerabilities","Virtualization vulnerabilities","Operating system (OS)-based vulnerabilities","Cloud-specific vulnerabilities","Web-based vulnerabilities","Supply chain vulnerabilities"]},
+      {id:"2.4", domain:"2.0", title:"Malicious activity", roi:true, confuse:true, kind:"scenario",
         tip:"Work from the sign back to the cause. Given a symptom, list what could produce it, then find the detail in the scenario that rules the others out.",
-        checklist:["Signs associated with malware","Signs associated with social engineering","Signs associated with credential attacks","Signs associated with other security threats"]},
-      {id:"2.4", domain:"2.0", title:"Examine common vulnerabilities and associated risks", roi:true, confuse:false, kind:"scenario",
-        tip:"Pair each vulnerability with the risk it creates and the fix that removes the cause, not just the symptom.",
-        checklist:["Evaluating vulnerabilities","Determining mitigation priorities"]},
-      {id:"2.5", domain:"2.0", title:"Explain the security risks associated with artificial intelligence (AI)", roi:false, confuse:false, kind:"recall",
-        tip:"For each item below, describe one way it goes wrong and who could be harmed. This objective is new since SY0-701, so older study guides will not cover it.",
-        checklist:["Risks related to AI systems","Risks related to AI models","Risks related to prompts","Risks related to privacy","Risks related to data exposure"]},
+        checklist:["Malware attacks","Password attacks","Application attacks","Physical attacks","Network attacks","Cryptographic attacks"]},
+      {id:"2.5", domain:"2.0", title:"Mitigation techniques", roi:true, confuse:false, kind:"scenario",
+        tip:"Match the technique to the threat: segmentation and isolation limit how far an attacker spreads, access control and hardening shrink what they can reach, configuration enforcement and patching close the gaps.",
+        checklist:["Segmentation","Access control","Configuration enforcement","Hardening","Isolation","Patching"]},
 
-      {id:"3.1", domain:"3.0", title:"Compare and contrast security implications of different architecture models", roi:false, confuse:true, kind:"recall",
-        tip:"Ask the same two questions of every model: who is responsible for securing each layer, and what cannot be patched or changed quickly? Operational technology is where the second question bites hardest.",
-        checklist:["Cloud","Hybrid","On-premises","Operational technology environments"]},
-      {id:"3.2", domain:"3.0", title:"Apply security principles to secure enterprise infrastructure", roi:true, confuse:false, kind:"scenario",
-        tip:"Draw it. Sketch a small network and put each item on the drawing — where the segment boundary is, where access is checked, how remote users connect.",
-        checklist:["Secure system design","Access controls","Segmentation","Connectivity"]},
-      {id:"3.3", domain:"3.0", title:"Understand concepts related to data protection", roi:false, confuse:false, kind:"recall",
-        tip:"Follow one piece of sensitive data from the day it is created to the day it is destroyed, and name the protection at each stage.",
-        checklist:["Protecting sensitive information","The data lifecycle"]},
-      {id:"3.4", domain:"3.0", title:"Explain the importance of resilience and recovery in security architectures", roi:false, confuse:true, kind:"recall",
+      {id:"3.1", domain:"3.0", title:"Architecture models", roi:false, confuse:true, kind:"recall",
+        tip:"Ask the same two questions of every model: who is responsible for securing each layer, and what cannot be patched or changed quickly? Industrial control systems are where the second question bites hardest.",
+        checklist:["On-premises","Cloud","Virtualization","Internet of Things (IoT)","Industrial control systems (ICS)","Infrastructure as code (IaC)"]},
+      {id:"3.2", domain:"3.0", title:"Enterprise infrastructure", roi:true, confuse:false, kind:"scenario",
+        tip:"Draw it. Sketch a small network and put each item on the drawing — where the segment boundary is, which control sits where, how remote users connect.",
+        checklist:["Infrastructure considerations","Control selection","Secure communication","Secure access"]},
+      {id:"3.3", domain:"3.0", title:"Data protection", roi:false, confuse:false, kind:"recall",
+        tip:"Follow one piece of sensitive data from the day it is created to the day it is destroyed. At each stage, name its type, its classification and the method that protects it.",
+        checklist:["Data types","Methods of securing data","General considerations","Classifications"]},
+      {id:"3.4", domain:"3.0", title:"Resilience and recovery", roi:false, confuse:true, kind:"recall",
         tip:"Redundancy keeps you running; backups get you back. They are not the same thing. And a recovery plan nobody has tested is a guess.",
-        checklist:["Backups","Redundancy","Recovery planning","Testing"]},
+        checklist:["High availability","Site considerations","Testing","Power","Platform diversity","Backups","Continuity of operations"]},
 
-      {id:"4.1", domain:"4.0", title:"Apply common security techniques to computing resources", roi:true, confuse:false, kind:"scenario",
-        tip:"For each resource below, name one technique and the specific threat it stops.",
-        checklist:["Endpoints","Networks","Applications","Data"]},
-      {id:"4.2", domain:"4.0", title:"Explain asset management concepts and practices", roi:false, confuse:false, kind:"recall",
+      {id:"4.1", domain:"4.0", title:"Computing resources", roi:true, confuse:false, kind:"scenario",
+        tip:"For each item, name one technique and the threat it stops: a baseline stops drift, mobile device management stops a lost phone becoming a breach, WPA3 stops eavesdropping, a sandbox keeps unknown code away from production.",
+        checklist:["Secure baselines","Mobile solutions","Hardening","Wireless security","Application security","Sandboxing","Monitoring"]},
+      {id:"4.2", domain:"4.0", title:"Asset management", roi:false, confuse:false, kind:"recall",
         tip:"You cannot protect what you don't know you have. Walk one laptop from purchase to disposal and note what security has to happen at each step.",
-        checklist:["Hardware assets","Software assets","Data assets","The asset lifecycle"]},
-      {id:"4.3", domain:"4.0", title:"Analyze indicators of vulnerabilities and implement appropriate mitigation strategies", roi:true, confuse:true, kind:"scenario",
-        tip:"The step people skip is the last one. Remediation is not finished until you have checked that the fix actually worked.",
-        checklist:["Identify","Prioritize","Remediate","Validate"]},
-      {id:"4.4", domain:"4.0", title:"Describe security monitoring and alerting concepts", roi:true, confuse:false, kind:"recall",
+        checklist:["Acquisition","Assignment","Monitoring and tracking","Disposal","Hardware, software, and data assets"]},
+      {id:"4.3", domain:"4.0", title:"Vulnerability management", roi:true, confuse:true, kind:"scenario",
+        tip:"The step people skip is the last one. Remediation is not finished until you have checked that the fix actually worked, and reported it.",
+        checklist:["Identifying","Analyzing","Remediating","Validating","Reporting"]},
+      {id:"4.4", domain:"4.0", title:"Alerting and monitoring", roi:true, confuse:false, kind:"recall",
         tip:"Keep the chain straight: logs are the raw record, alerts are rules firing on that record, dashboards summarize both. Know what each tool adds to the chain.",
-        checklist:["Logs","Alerts","Dashboards","Security tools"]},
-      {id:"4.5", domain:"4.0", title:"Manage identity and access controls", roi:true, confuse:true, kind:"scenario",
-        tip:"Get authentication and authorization straight first — proving who you are versus what you are allowed to do. Federation and privileged access management both build on that difference.",
-        checklist:["Authentication","Authorization","Federation","Privileged access management"]},
-      {id:"4.6", domain:"4.0", title:"Explain the importance of automation and orchestration in security operations", roi:false, confuse:false, kind:"recall",
+        checklist:["Alerting","Monitoring tools","Computing resource activities"]},
+      {id:"4.5", domain:"4.0", title:"Enterprise security", roi:true, confuse:true, kind:"scenario",
+        tip:"For each tool, know where it sits and what it can see: a firewall sees addresses and ports, an IPS sees attack patterns, DNS filtering sees names, DLP sees the data itself, NAC sees the device joining, EDR sees what runs on the endpoint.",
+        checklist:["Firewalls","IDS/IPS","DNS filtering","Data loss prevention (DLP)","Network access control (NAC)","Endpoint and extended detection and response (EDR/XDR)"]},
+      {id:"4.6", domain:"4.0", title:"Identity and access management", roi:true, confuse:true, kind:"scenario",
+        tip:"Get authentication and authorization straight first — proving who you are versus what you are allowed to do. Single sign-on and privileged access tools both build on that difference.",
+        checklist:["Provisioning","Single sign-on (SSO)","Multifactor authentication (MFA)","Privileged access tools"]},
+      {id:"4.7", domain:"4.0", title:"Automation and orchestration", roi:false, confuse:false, kind:"recall",
         tip:"For each automated task, say what it saves, and what could break if it runs on bad input with nobody watching.",
-        checklist:["Automation","Integrations","AI-assisted workflows"]},
-      {id:"4.7", domain:"4.0", title:"Implement incident response activities", roi:true, confuse:true, kind:"scenario",
-        tip:"Learn the order, then practise placing a single action into the right step. Containment comes before recovery, and lessons learned comes after — never skipped.",
-        checklist:["Preparation","Detection","Containment","Recovery","Lessons learned"]},
-      {id:"4.8", domain:"4.0", title:"Use data sources to support investigations", roi:true, confuse:false, kind:"scenario",
+        checklist:["Automation use cases","Scripting benefits","Considerations"]},
+      {id:"4.8", domain:"4.0", title:"Incident response", roi:true, confuse:true, kind:"scenario",
+        tip:"Learn the order, then practise placing a single action into the right step. Containment comes before recovery, evidence is preserved before anything is changed, and lessons learned comes last — never skipped.",
+        checklist:["Processes","Training","Testing","Root cause analysis","Threat hunting","Digital forensics"]},
+      {id:"4.9", domain:"4.0", title:"Data sources", roi:true, confuse:false, kind:"scenario",
         tip:"For each data source, know which question it can answer and which it cannot. Then choose the source by the question.",
-        checklist:["Analyzing evidence","Security data during investigations"]},
+        checklist:["Log data","Other data sources","Supporting investigations"]},
 
-      {id:"5.1", domain:"5.0", title:"Define elements of an effective security governance program", roi:false, confuse:true, kind:"recall",
-        tip:"These four blur together. The policy says what and why, the standard sets the required measure, the procedure says how, and guidance advises.",
-        checklist:["Policies","Standards","Procedures","Security guidance"]},
-      {id:"5.2", domain:"5.0", title:"Manage security risk management processes and concepts", roi:false, confuse:true, kind:"recall",
-        tip:"Assess, communicate, manage — in that order. Practise explaining one risk to a manager in two sentences.",
-        checklist:["Assessing risk","Communicating risk","Managing organizational risk"]},
-      {id:"5.3", domain:"5.0", title:"Explain third-party risk management concepts", roi:false, confuse:false, kind:"recall",
-        tip:"Evaluation happens before the contract is signed; monitoring carries on after it. Know what you would check at each point.",
-        checklist:["Evaluating vendor and partner security risks","Monitoring vendor and partner security risks"]},
-      {id:"5.4", domain:"5.0", title:"Support security compliance and privacy considerations", roi:false, confuse:false, kind:"recall",
-        tip:"For each requirement, know who sets it and what happens when it is missed.",
-        checklist:["Regulatory requirements","Legal requirements","Compliance requirements","Privacy requirements"]},
-      {id:"5.5", domain:"5.0", title:"Compare and contrast audits and assessments", roi:false, confuse:true, kind:"recall",
-        tip:"For each, say who performs it, how independent they are, and what it produces.",
-        checklist:["Audits","Reviews","Testing","Assessments"]},
-      {id:"5.6", domain:"5.0", title:"Promote security awareness practices", roi:false, confuse:false, kind:"recall",
+      {id:"5.1", domain:"5.0", title:"Security governance", roi:false, confuse:true, kind:"recall",
+        tip:"These blur together. The policy says what and why, the standard sets the required measure, the procedure says how, and guidelines advise. Then know who owns, controls and looks after the data.",
+        checklist:["Guidelines","Policies","Standards","Procedures","External considerations","Monitoring","Governance structures","Roles and responsibilities"]},
+      {id:"5.2", domain:"5.0", title:"Risk management", roi:true, confuse:true, kind:"recall",
+        tip:"Know the sum (SLE × ARO = ALE) and the four strategies: transfer, accept, avoid, mitigate. Then practise saying which strategy a scenario describes, and what a BIA's RTO and RPO mean for recovery.",
+        checklist:["Risk identification","Risk assessment","Risk analysis","Risk register","Risk tolerance","Risk appetite","Risk strategies","Risk reporting","Business impact analysis (BIA)"]},
+      {id:"5.3", domain:"5.0", title:"Third-party risk", roi:false, confuse:false, kind:"recall",
+        tip:"Assessment and selection happen before the contract is signed; monitoring carries on after it. Know what you would check at each point, and which agreement covers what.",
+        checklist:["Vendor assessment","Vendor selection","Agreements","Vendor monitoring","Questionnaires","Rules of engagement"]},
+      {id:"5.4", domain:"5.0", title:"Security compliance", roi:false, confuse:false, kind:"recall",
+        tip:"For each requirement, know who sets it, how the organization shows it is met, and what happens when it is missed.",
+        checklist:["Compliance reporting","Consequences of non-compliance","Compliance monitoring","Privacy"]},
+      {id:"5.5", domain:"5.0", title:"Audits and assessments", roi:false, confuse:true, kind:"recall",
+        tip:"For each, say who performs it, how independent they are, and what it produces. A penetration test answers a different question from an audit.",
+        checklist:["Attestation","Internal audits","External audits","Penetration testing"]},
+      {id:"5.6", domain:"5.0", title:"Security awareness", roi:false, confuse:false, kind:"recall",
         tip:"Know how you would tell whether an awareness programme is working, not just that it exists.",
-        checklist:["Security education","Security awareness"]}
+        checklist:["Phishing training","Anomalous behavior recognition","User guidance","Reporting","Monitoring"]}
     ]
   },
 
@@ -1203,9 +1217,10 @@ const PASSING_SCORES = {
   // A+ Core 2 700 and Network+ 725: confirmed by the owner (30 September 2026).
   "aplus-1202": 700,
   "netplus-v9": 725,
-  // Security+ V8: 750, confirmed by the owner (30 September 2026).
+  // Security+ SY0-701 ("V7", 12 December 2026): 750, CompTIA's published passing score for SY0-701, the same
+  // 750 the owner confirmed for V8 on 30 September 2026.
   // CySA+ CS0-004: 750, as printed on a real CS0-004 score report.
-  "secplus-v8": 750,
+  "secplus-v7": 750,
   "cysa-v4": 750
 };
 
