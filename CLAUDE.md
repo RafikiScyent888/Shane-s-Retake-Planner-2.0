@@ -83,8 +83,10 @@ objectives they missed, and gets a day-by-day plan saved in `localStorage`.
   caution note and the footer added here pass.
 - **The A+ warm-up multiple-choice questions lock after one pick** (in
   `answerMc`). That goes against the program's "unlimited tries" rule.
-- **No dyslexia toggle yet.** The owner is adding toggles everywhere in one
-  pass, so hold off.
+- **Easier reading (12 December 2026):** the button at the top of the page,
+  from `cwp-easier-reading.js` (the same file on every site that lacked one),
+  kept under `cwp-easier-reading`, the key the test banks and the hub use.
+  Don't add a second toggle.
 
 ## Checks: `verify/` (needs Playwright; not needed to run the site)
 
