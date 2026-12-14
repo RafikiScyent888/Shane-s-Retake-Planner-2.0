@@ -5,8 +5,7 @@
 <script src="cwp-easier-reading.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shane&rsquo;s Retake Planner — CWP</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
   :root{
     --bg:#0b1220;
@@ -14,13 +13,15 @@
     --panel-2:#0f1626;
     --line:#243044;
     --text:#e8e6df;
-    --muted:#8b96ab;
-    --amber:#e2892f;
-    --amber-dim:#5c4425;
-    --green:#7ca86b;
-    --green-dim:#2c3a26;
-    --rust:#c15b3f;
-    --rust-dim:#3a241d;
+    /* AAA (14 December 2026): the same hues, lighter as text and darker as tinted grounds; every pairing on the page clears 7:1.
+       Were: muted #8b96ab, amber #e2892f, amber-dim #5c4425, green #7ca86b, green-dim #2c3a26, rust #c15b3f, rust-dim #3a241d. */
+    --muted:#b4bdcd;
+    --amber:#f4b06a;
+    --amber-dim:#30220f;
+    --green:#a6d494;
+    --green-dim:#1e2a1a;
+    --rust:#f39a7c;
+    --rust-dim:#2b1914;
   }
   *{box-sizing:border-box;}
   body{
@@ -103,7 +104,7 @@
     border:1px solid var(--line);
     color:var(--text);
   }
-  .btn:disabled{opacity:0.4;cursor:not-allowed;}
+  .btn:disabled,.btn:disabled:hover{opacity:1;background:#cbd5e1;color:#0b1220;border:2px dashed #475569;cursor:not-allowed;filter:none}
   .hint{font-size:12px;color:var(--muted);margin-top:-10px;margin-bottom:16px;}
   /* Shown only for an exam whose objective numbers are not yet confirmed
      against CompTIA's official list. Main text colour, not --muted: it
@@ -281,7 +282,7 @@
     margin-bottom:10px;
     overflow:hidden;
   }
-  .day-card.locked{opacity:0.5;}
+  .day-card.locked{border-style:dashed;}   /* was faded to 50% (2.5:1); the pill says Locked */
   .day-card.today{border-color:var(--amber);}
   .day-card.completed{border-color:var(--green);}
   .day-header{
@@ -387,7 +388,7 @@
     font-family:'Space Mono',monospace;
     padding:0 16px 14px;
   }
-  footer.note{
+  p.note{
     text-align:center;
     color:var(--muted);
     font-size:12px;
@@ -443,6 +444,12 @@
     .countdown .n{font-size:44px;}
   }
 </style>
+<style id="cwp-footer-style">
+/* the Cyber Warrior Program footer: its own navy band (white lettering 15:1) so it reads the same on light and dark pages */
+#cwp-footer{box-sizing:border-box;display:block;width:100%;flex:0 0 auto;grid-column:1/-1;align-self:stretch;margin:24px 0 0;padding:14px 16px;background:#0b1f3a;border-top:3px solid #5b4bb7;color:#f1f5f9;font:14px/1.55 Arial,"Segoe UI",sans-serif;text-align:center;letter-spacing:normal;word-spacing:normal;text-transform:none;position:relative;z-index:1}
+#cwp-footer p{margin:0 auto;max-width:760px;padding:0;color:#f1f5f9;font:inherit;text-align:center;letter-spacing:normal;text-transform:none}
+@media print{#cwp-footer{background:#fff;color:#111;border-top-color:#111}#cwp-footer p{color:#111}}
+</style>
 </head>
 <body>
 
@@ -493,7 +500,7 @@
 
 
       <button class="btn" onclick="goToStep2()">Continue</button>
-      <div class="error" id="step1-error"></div>
+      <div class="error" id="step1-error" style="margin-top:12px"></div>
     </div>
   </section>
 
@@ -540,14 +547,12 @@
       <button class="btn" onclick="window.print()">Print / Save as PDF</button>
       <button class="btn secondary" onclick="clearMyData()" style="margin-left:auto;color:var(--rust);border-color:var(--rust);">Clear my data</button>
     </div>
-    <footer class="note no-print">Your progress saves on this device only, so you can come back day by day. It's automatically deleted after your retake date. Nobody else can see it, and it never leaves your browser. If this is a shared or public computer, use "Clear my data" when you're done.</footer>
+    <p class="note no-print">Your progress saves on this device only, so you can come back day by day. It's automatically deleted after your retake date. Nobody else can see it, and it never leaves your browser. If this is a shared or public computer, use "Clear my data" when you're done.</p>
   </section>
 
 </main>
 
-<footer class="site-footer">
-  Cyber Warrior Program &mdash; built by an instructor, for students, to make certification study more interactive. For educational purposes only. Not affiliated with, endorsed by, or sponsored by CompTIA&reg;. All trademarks belong to their respective owners.
-</footer>
+<footer id="cwp-footer"><p>Cyber Warrior Program &mdash; built by an instructor, for students, to make certification study more interactive. For educational purposes only. Not affiliated with, endorsed by, or sponsored by CompTIA&reg;. All trademarks belong to their respective owners.</p></footer>
 
 <div id="storage-warning" class="no-print" style="display:none; position:fixed; bottom:0; left:0; right:0; background:var(--rust-dim); color:var(--rust); border-top:1px solid var(--rust); padding:10px 16px; font-size:13px; text-align:center; z-index:50;">
   Your browser isn't saving progress on this device (this is common in private/incognito windows). Your plan will still work for today's session, but it won't be there if you come back tomorrow — consider printing it now.
@@ -1900,17 +1905,25 @@ function buildWarmupHtml(dayIndex, questions){
 
 function answerMc(key, selectedIdx, correctIdx){
   const buttons = document.querySelectorAll(`[id^="opt-${key}-"]`);
+  const picked = buttons[selectedIdx];
+  if(!picked || picked.disabled) return;
+  if(selectedIdx !== correctIdx){
+    /* a wrong pick is ruled out (red, a cross and the words) and stays that way; the question stays open */
+    picked.classList.add('incorrect');
+    picked.disabled = true;
+    picked.innerHTML = '✗ ' + picked.innerHTML + ' <span class="ruled">— ruled out</span>';
+    if(!(key in state.recallResults)) state.recallResults[key] = false;
+    savePlanState();
+    return;
+  }
   buttons.forEach((b,i)=>{
     b.disabled = true;
     if(i===correctIdx){
       b.classList.add('correct');
-      b.innerHTML = '✓ ' + b.innerHTML;
-    } else if(i===selectedIdx){
-      b.classList.add('incorrect');
-      b.innerHTML = '✗ ' + b.innerHTML;
+      b.innerHTML = '✓ ' + b.innerHTML + ' <span class="ruled">— correct</span>';
     }
   });
-  state.recallResults[key] = (selectedIdx===correctIdx);
+  if(!(key in state.recallResults)) state.recallResults[key] = true;
   savePlanState();
 }
 

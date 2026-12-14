@@ -75,19 +75,22 @@ objectives they missed, and gets a day-by-day plan saved in `localStorage`.
   A+ Core 2 (700) and Network+ (725) are also confirmed by the owner on
   30 September 2026.
 
-## Known open issues (owner told 29–30 Sept 2026, not yet fixed)
+## The accreditation pass (14 December 2026): the old open issues, fixed
 
-- **AAA contrast fails across the inherited palette,** and did before the
-  objectives update. Measured by `verify/contrast.mjs`:
-  - `--muted` labels and objective titles: 5.76:1
-  - HIGH ROI and OFTEN CONFUSED tags: 3.3–3.4:1
-  - matched chips: 4.41:1
-  - locked future days: dimmed to about 2.5:1
+The owner, 14 December 2026: "Yes, start on the quick wins" (the tiles, the Face-off games, Port Quiz, the Retake Planner).
+- **The palette** keeps its hues, lighter as text and darker as tinted grounds (the values it replaced are noted beside the
+  tokens): every pairing clears 7:1. Before: the muted labels and titles 5.76:1, the amber 6.75:1, the HIGH ROI and OFTEN
+  CONFUSED tags 3.3-3.4:1, the matched chips 4.41:1; 7 of 21 runs failed at step 1, 67 of 86 at step 2, 238 of 254 at step 3.
+  Now none, on any step, after any press, or with a control focused or hovered.
+- **Nothing faded:** a locked future day is at full strength with a dashed edge (its pill says Locked; at 50% it was 2.5:1);
+  a disabled button is solid silver with a dashed edge.
+- **The warm-up multiple-choice questions** no longer lock after one pick and show the answer: a wrong pick is ruled out (red,
+  a cross and the words) and stays that way, and the student keeps choosing until they find it; `recallResults` records whether
+  the first pick was right. `verify/warmupdrive.mjs` drives it (the original fails 4 of its checks).
+- **The footer** is the program's full-width band (`footer#cwp-footer`); the note about saving is a paragraph above it (two
+  footers before). Step 1's error sat 8px up over the Continue button; it sits below it now.
+- **Inter and Space Mono** are in `fonts/` (Fontsource 5.1.0, Latin, SIL Open Font License); nothing is fetched from Google.
 
-  The fix is a palette change, so it needs a preview for the owner first. The
-  caution note and the footer added here pass.
-- **The A+ warm-up multiple-choice questions lock after one pick** (in
-  `answerMc`). That goes against the program's "unlimited tries" rule.
 - **Easier reading (12 December 2026):** the button at the top of the page,
   from `cwp-easier-reading.js` (the same file on every site that lacked one),
   kept under `cwp-easier-reading`, the key the test banks and the hub use.
@@ -117,7 +120,7 @@ objectives they missed, and gets a day-by-day plan saved in `localStorage`.
   - no script errors
 - `node verify/plant.mjs` plants 29 mistakes, one at a time, and every one
   must be caught.
-- `node verify/contrast.mjs [exam]` runs the painted-pixel AAA sweep. It exits
-  1 while the palette issue above stands.
+- `node verify/contrast.mjs [exam]` runs the painted-pixel AAA sweep (0 under the floor on every step since 14 December 2026).
+- `bash verify/all.sh` runs everything: the program's tools, `aaa-focus.mjs`, `warmupdrive.mjs`, `page.mjs` and `contrast.mjs`.
 - If the owner's doc changes, replace `objectives-2026-09-29.md` with a fresh
   copy, under a new date, before trusting a pass.

@@ -83,7 +83,7 @@ const srv = http.createServer((q, r) => {
 }).listen(0);
 const URL = `http://127.0.0.1:${srv.address().port}/${path.basename(FILE)}`;
 
-const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--headless=new', '--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium', args: ['--headless=new', '--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 const ctx = await browser.newContext({ viewport: { width: 900, height: 900 } });
 const page = await ctx.newPage();
 const errors = [];
@@ -97,7 +97,7 @@ const E = await page.evaluate(() => EXAM_DATA);
 // ---- the program footer, full wording, on the page every step shares ----
 const FOOT = 'Cyber Warrior Program — built by an instructor, for students, to make certification study more interactive. For educational purposes only. Not affiliated with, endorsed by, or sponsored by CompTIA®. All trademarks belong to their respective owners.';
 const footer = async where => {
-  const t = await page.evaluate(() => { const f = document.querySelector('footer.site-footer'); return f && f.offsetParent !== null ? f.textContent.replace(/\s+/g, ' ').trim() : null; });
+  const t = await page.evaluate(() => { const f = document.querySelector('footer#cwp-footer'); return f && f.offsetParent !== null ? f.textContent.replace(/\s+/g, ' ').trim() : null; });
   ok(t === FOOT, `footer missing or wrong on ${where}: ${t === null ? 'not visible' : JSON.stringify(t.slice(0, 80))}`);
 };
 await footer('step 1');

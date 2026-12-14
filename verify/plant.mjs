@@ -41,7 +41,7 @@ const PLANTS = {
   'Network+ checklist word not in the doc': ['checklist:["Unicast","Multicast","Anycast","Broadcast"]', 'checklist:["Unicast","Multicast","Anycast","Broadcast","Geocast"]'],
   'Network+ objective dropped': [between('      {id:"3.3", domain:"3.0", title:"Change management"', '      {id:"3.4", domain:"3.0", title:"Configuration management"'), ''],
   'Network+ caution switched off': ['name: "CompTIA Network+ (N10-009)",\n    numbersUnconfirmed: true,', 'name: "CompTIA Network+ (N10-009)",\n    numbersUnconfirmed: false,'],
-  'footer removed': [between('<footer class="site-footer">', '<div id="storage-warning"'), ''],
+  'footer removed': [between('<footer id="cwp-footer">', '<div id="storage-warning"'), ''],
   'footer in the short form': ['Cyber Warrior Program &mdash; built by an instructor, for students, to make certification study more interactive. For educational purposes only.', 'For educational purposes only.'],
 };
 

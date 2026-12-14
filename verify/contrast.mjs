@@ -51,7 +51,7 @@ async function contrast(page) {
 }
 const DIR = path.dirname(path.resolve(FILE));
 const srv = http.createServer((q, r) => fs.readFile(path.join(DIR, q.url.split('?')[0]), (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': 'text/html' }); r.end(e ? '' : b); })).listen(0);
-const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--headless=new', '--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium', args: ['--headless=new', '--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 const page = await (await browser.newContext({ viewport: { width: 900, height: 900 } })).newPage();
 await page.goto(`http://127.0.0.1:${srv.address().port}/${path.basename(FILE)}`);
 await page.evaluate(() => localStorage.clear()); await page.reload();
